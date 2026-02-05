@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .level-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    
+    .code-snippet {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #d4d4d4;
+      overflow-x: auto;
+    }
+    
+    .floating-animation {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-30px);
+      }
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: currentColor;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto" style="background: #f8f9fa;"><!-- Navigation -->
+   <nav style="background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+       <h1 id="site-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: -0.5px;">Technology</h1><span style="font-size: 28px; color: #e5e7eb; font-weight: 300; margin: 0 4px;">|</span>
+       <p id="site-subtitle" style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #764ba2; margin: 0; letter-spacing: 1px; text-transform: uppercase;">RAFKI</p>
+      </div>
+      <div style="display: flex; gap: 32px;"><a href="#home" class="nav-link" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 500; color: #667eea; text-decoration: none;">Home</a> <a href="#courses" class="nav-link" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 500; color: #4a5568; text-decoration: none;">Courses</a> <a href="#about" class="nav-link" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 500; color: #4a5568; text-decoration: none;">About</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="gradient-bg" style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+     <div class="floating-animation" style="font-size: 80px; margin-bottom: 24px;">
+      💻
+     </div>
+     <h2 id="hero-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; color: #ffffff; margin-bottom: 16px; line-height: 1.2;">Kuasai Teknologi Modern</h2>
+     <p id="hero-subtitle" style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: rgba(255, 255, 255, 0.9); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">Belajar dari pemula hingga profesional dengan kurikulum lengkap dan terstruktur</p><a href="#courses" style="display: inline-block; background: #ffffff; color: #667eea; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; padding: 16px 40px; border-radius: 12px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); transition: all 0.3s ease;">Mulai Belajar</a>
+    </div>
+   </section><!-- Courses Section -->
+   <section id="courses" style="padding: 80px 24px; background: #f8f9fa;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 48px;">Pilih Jalur Pembelajaran</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;"><!-- Computer Systems -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        🖥️
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">Sistem Komputer</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Pahami arsitektur komputer, CPU, RAM, Storage, dan cara kerja sistem operasi dari dasar</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(102, 126, 234, 0.1); color: #667eea;">Pemula</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">24 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Komponen Hardware</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Sistem Operasi</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Networking Basics</li>
+       </ul><button onclick="showCourseDetails('computer')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div><!-- Mobile Systems -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        📱
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">Sistem Handphone</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Pelajari teknologi mobile, Android &amp; iOS, hardware smartphone, dan ekosistem aplikasi</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(102, 126, 234, 0.1); color: #667eea;">Pemula</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">18 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Arsitektur Mobile</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Android vs iOS</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Mobile Security</li>
+       </ul><button onclick="showCourseDetails('mobile')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div><!-- Coding Beginner -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        👶
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">Coding Pemula</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Mulai perjalanan coding dari nol dengan HTML, CSS, JavaScript dan konsep programming dasar</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Pemula</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">32 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> HTML &amp; CSS Dasar</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> JavaScript Fundamentals</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Logic &amp; Algorithms</li>
+       </ul><button onclick="showCourseDetails('beginner')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div><!-- Coding Intermediate -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        💪
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">Coding Menengah</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Tingkatkan skill dengan React, Node.js, Database, dan bangun aplikasi web modern</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Menengah</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">28 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> React &amp; Modern JS</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Backend Development</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Database &amp; APIs</li>
+       </ul><button onclick="showCourseDetails('intermediate')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div><!-- Coding Advanced -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        🚀
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">Programming Expert</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Master level programming dengan microservices, cloud, DevOps, dan system design</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">Advanced</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">35 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> System Architecture</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Cloud &amp; DevOps</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Performance &amp; Scale</li>
+       </ul><button onclick="showCourseDetails('advanced')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div><!-- UI/UX Design -->
+      <div class="card-hover" style="background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        ��
+       </div>
+       <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px;">UI &amp; UX Design</h3>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; margin-bottom: 20px; line-height: 1.6;">Kuasai design thinking, wireframing, prototyping, dan ciptakan user experience yang memukau</p>
+       <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span class="level-badge" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">All Levels</span> <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #6b7280;">26 Modul</span>
+        </div>
+        <div style="background: #e5e7eb; border-radius: 2px; overflow: hidden;">
+         <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+       </div>
+       <ul style="list-style: none; margin-bottom: 24px;">
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Design Principles</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> Figma &amp; Tools</li>
+        <li style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4a5568; margin-bottom: 8px; padding-left: 24px; position: relative;"><span style="position: absolute; left: 0;">✓</span> User Research</li>
+       </ul><button onclick="showCourseDetails('uiux')" style="width: 100%; background: #667eea; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">Lihat Detail</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Code Example Section -->
+   <section style="padding: 80px 24px; background: #ffffff;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 16px;">Belajar dengan Praktik Langsung</h2>
+     <p style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #6b7280; text-align: center; margin-bottom: 48px;">Setiap modul dilengkapi dengan contoh kode yang bisa langsung dicoba</p>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+      <div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 16px;">HTML Basics</h4>
+       <div class="code-snippet">
+        &lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;title&gt;Hello World&lt;/title&gt; &lt;/head&gt; &lt;body&gt; &lt;h1&gt;Selamat Datang!&lt;/h1&gt; &lt;p&gt;Website pertama saya&lt;/p&gt; &lt;/body&gt; &lt;/html&gt;
+       </div>
+      </div>
+      <div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 16px;">JavaScript Function</h4>
+       <div class="code-snippet">
+        function calculateSum(a, b) { const result = a + b; return result; } const total = calculateSum(5, 3); console.log(total); // Output: 8
+       </div>
+      </div>
+      <div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 16px;">CSS Styling</h4>
+       <div class="code-snippet">
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section style="padding: 80px 24px; background: #f8f9fa;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 48px;">Kenapa Belajar di Sini?</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
+      <div style="text-align: center;">
+       <div style="font-size: 56px; margin-bottom: 16px;">
+        📚
+       </div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Kurikulum Terstruktur</h4>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; line-height: 1.6;">Materi disusun sistematis dari pemula hingga expert</p>
+      </div>
+      <div style="text-align: center;">
+       <div style="font-size: 56px; margin-bottom: 16px;">
+        💻
+       </div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Hands-on Practice</h4>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; line-height: 1.6;">Belajar langsung dengan coding dan project nyata</p>
+      </div>
+      <div style="text-align: center;">
+       <div style="font-size: 56px; margin-bottom: 16px;">
+        🎯
+       </div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Project-Based</h4>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; line-height: 1.6;">Bangun portfolio dengan project real-world</p>
+      </div>
+      <div style="text-align: center;">
+       <div style="font-size: 56px; margin-bottom: 16px;">
+        ⚡
+       </div>
+       <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Update Terkini</h4>
+       <p style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280; line-height: 1.6;">Materi selalu mengikuti teknologi terbaru</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" style="padding: 80px 24px; background: #ffffff;">
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+     <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; color: #1a1a1a; margin-bottom: 24px;">Tentang Platform Ini</h2>
+     <p style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #6b7280; line-height: 1.8; margin-bottom: 32px;">Tech Learning Hub adalah platform pembelajaran teknologi yang dirancang untuk membantu siapa saja menguasai skill teknologi modern. Dari pemula yang baru mengenal komputer, hingga developer yang ingin menjadi expert, kami menyediakan jalur pembelajaran yang lengkap dan terstruktur.</p>
+     <div style="display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 48px;">
+      <div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: #667eea; margin-bottom: 8px;">
+        150+
+       </div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280;">
+        Modul Pembelajaran
+       </div>
+      </div>
+      <div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: #667eea; margin-bottom: 8px;">
+        50+
+       </div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280;">
+        Project Practice
+       </div>
+      </div>
+      <div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: #667eea; margin-bottom: 8px;">
+        24/7
+       </div>
+       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #6b7280;">
+        Akses Belajar
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer style="background: #1a1a1a; padding: 48px 24px; color: #ffffff;">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+     <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: -0.5px;">Technology</h3><span style="font-size: 28px; color: rgba(255, 255, 255, 0.2); font-weight: 300; margin: 0 4px;">|</span>
+      <p style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #ffffff; margin: 0; letter-spacing: 1px; text-transform: uppercase;">RAFKI</p>
+     </div>
+     <p id="footer-text" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: rgba(255, 255, 255, 0.7); margin-bottom: 24px;">Mulai perjalanan teknologi Anda hari ini</p>
+     <div style="display: flex; justify-content: center; gap: 32px; margin-bottom: 32px;"><a href="#home" style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s ease;">Home</a> <a href="#courses" style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s ease;">Courses</a> <a href="#about" style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s ease;">About</a>
+     </div>
+     <p style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: rgba(255, 255, 255, 0.5);">© 2024 Tech Learning Hub. Dibuat dengan ❤️ untuk para pembelajar teknologi</p>
+    </div>
+   </footer><!-- Course Detail Modal -->
+   <div id="modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); z-index: 1000; align-items: center; justify-content: center; padding: 24px;">
+    <div style="background: #ffffff; border-radius: 16px; max-width: 600px; width: 100%; max-height: 90%; overflow-y: auto; position: relative;">
+     <div style="padding: 32px;"><button onclick="closeModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 32px; cursor: pointer; color: #6b7280; line-height: 1;">×</button>
+      <div id="modal-content"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#f8f9fa",
+      card_color: "#ffffff",
+      primary_color: "#667eea",
+      text_color: "#1a1a1a",
+      secondary_text_color: "#6b7280",
+      font_family: "Space Grotesk",
+      font_size: 16,
+      site_title: "Technology",
+      site_subtitle: "RAFKI",
+      hero_title: "Kuasai Teknologi Modern",
+      hero_subtitle: "Belajar dari pemula hingga profesional dengan kurikulum lengkap dan terstruktur",
+      footer_text: "Mulai perjalanan teknologi Anda hari ini"
+    };
+
+    const courseDetails = {
+      computer: {
+        title: "Sistem Komputer",
+        icon: "🖥️",
+        description: "Pelajari fundamental teknologi komputer dari hardware hingga software",
+        modules: [
+          "Pengenalan Komputer & Sejarahnya",
+          "Komponen Hardware: CPU, RAM, Storage",
+          "Motherboard & Bus System",
+          "Input/Output Devices",
+          "Sistem Operasi: Windows, Linux, MacOS",
+          "File System & Storage Management",
+          "Memory Management",
+          "Process & Thread Management",
+          "Networking Basics",
+          "TCP/IP Protocol",
+          "LAN, WAN, dan Internet",
+          "Computer Security Fundamentals"
+        ]
+      },
+      mobile: {
+        title: "Sistem Handphone",
+        icon: "��",
+        description: "Mendalami teknologi mobile dari arsitektur hingga ekosistem aplikasi",
+        modules: [
+          "Sejarah & Evolusi Mobile Technology",
+          "Mobile Hardware Architecture",
+          "ARM Processors",
+          "Mobile Operating Systems",
+          "Android System Architecture",
+          "iOS System Architecture",
+          "Mobile App Ecosystem",
+          "Touch Screen Technology",
+          "Mobile Sensors & APIs",
+          "Battery Management",
+          "Mobile Security & Privacy",
+          "5G Technology"
+        ]
+      },
+      beginner: {
+        title: "Coding Pemula",
+        icon: "👶",
+        description: "Memulai perjalanan coding dari nol dengan fondasi yang kuat",
+        modules: [
+          "Pengenalan Programming",
+          "HTML Fundamentals",
+          "CSS Basics & Styling",
+          "CSS Flexbox & Grid",
+          "Responsive Web Design",
+          "JavaScript Introduction",
+          "Variables & Data Types",
+          "Operators & Expressions",
+          "Control Flow: If/Else",
+          "Loops: For & While",
+          "Functions & Scope",
+          "DOM Manipulation",
+          "Event Handling",
+          "Debugging Techniques",
+          "Git & Version Control",
+          "Project: Build Your First Website"
+        ]
+      },
+      intermediate: {
+        title: "Coding Menengah",
+        icon: "💪",
+        description: "Tingkatkan skill dengan framework modern dan full-stack development",
+        modules: [
+          "Advanced JavaScript",
+          "ES6+ Features",
+          "Async/Await & Promises",
+          "React Fundamentals",
+          "React Hooks",
+          "State Management",
+          "Node.js Basics",
+          "Express.js Framework",
+          "RESTful API Design",
+          "Database: SQL vs NoSQL",
+          "MongoDB Basics",
+          "Authentication & JWT",
+          "Testing: Jest & React Testing Library",
+          "Project: Full-Stack Application"
+        ]
+      },
+      advanced: {
+        title: "Programming Expert",
+        icon: "🚀",
+        description: "Master advanced concepts dan enterprise-level development",
+        modules: [
+          "System Design Principles",
+          "Microservices Architecture",
+          "Design Patterns",
+          "Clean Code & SOLID",
+          "GraphQL",
+          "Docker & Containerization",
+          "Kubernetes Basics",
+          "CI/CD Pipeline",
+          "Cloud Platforms: AWS/Azure/GCP",
+          "Serverless Architecture",
+          "Performance Optimization",
+          "Scalability & Load Balancing",
+          "Security Best Practices",
+          "Monitoring & Logging",
+          "Project: Enterprise Application"
+        ]
+      },
+      uiux: {
+        title: "UI & UX Design",
+        icon: "🎨",
+        description: "Ciptakan pengalaman digital yang memukau dan user-friendly",
+        modules: [
+          "Design Thinking Process",
+          "User Research Methods",
+          "Personas & User Journey",
+          "Information Architecture",
+          "Wireframing Techniques",
+          "Prototyping Tools",
+          "Figma Mastery",
+          "Color Theory",
+          "Typography Principles",
+          "Visual Hierarchy",
+          "UI Components Library",
+          "Responsive Design",
+          "Accessibility (A11y)",
+          "Usability Testing",
+          "Design Systems",
+          "Project: Complete App Design"
+        ]
+      }
+    };
+
+    function showCourseDetails(courseType) {
+      const course = courseDetails[courseType];
+      const modal = document.getElementById('modal');
+      const modalContent = document.getElementById('modal-content');
+      
+      modalContent.innerHTML = `
+        <div style="font-size: 64px; text-align: center; margin-bottom: 16px;">${course.icon}</div>
+        <h3 style="font-family: '${defaultConfig.font_family}', sans-serif; font-size: ${defaultConfig.font_size * 1.5}px; font-weight: 700; color: ${defaultConfig.text_color}; text-align: center; margin-bottom: 12px;">${course.title}</h3>
+        <p style="font-family: '${defaultConfig.font_family}', sans-serif; font-size: ${defaultConfig.font_size}px; color: ${defaultConfig.secondary_text_color}; text-align: center; margin-bottom: 32px; line-height: 1.6;">${course.description}</p>
+        
+        <h4 style="font-family: '${defaultConfig.font_family}', sans-serif; font-size: ${defaultConfig.font_size * 1.25}px; font-weight: 600; color: ${defaultConfig.text_color}; margin-bottom: 16px;">Modul Pembelajaran:</h4>
+        <div style="display: grid; gap: 12px;">
+          ${course.modules.map((module, index) => `
+            <div style="display: flex; align-items: start; gap: 12px; padding: 12px; background: ${defaultConfig.background_color}; border-radius: 8px;">
+              <div style="background: ${defaultConfig.primary_color}; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: '${defaultConfig.font_family}', sans-serif; font-size: 12px; font-weight: 600; flex-shrink: 0;">${index + 1}</div>
+              <div style="font-family: '${defaultConfig.font_family}', sans-serif; font-size: ${defaultConfig.font_size * 0.875}px; color: ${defaultConfig.text_color}; line-height: 1.5;">${module}</div>
+            </div>
+          `).join('')}
+        </div>
+        
+        <button onclick="closeModal()" style="width: 100%; margin-top: 32px; background: ${defaultConfig.primary_color}; color: white; font-family: '${defaultConfig.font_family}', sans-serif; font-size: ${defaultConfig.font_size}px; font-weight: 600; padding: 14px; border: none; border-radius: 10px; cursor: pointer;">Mulai Belajar</button>
+      `;
+      
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.background = config.background_color || defaultConfig.background_color;
+      
+      const siteTitle = document.getElementById('site-title');
+      siteTitle.textContent = config.site_title || defaultConfig.site_title;
+      siteTitle.style.fontFamily = `${customFont}, sans-serif`;
+      siteTitle.style.fontSize = `${baseSize * 1.75}px`;
+      
+      const siteSubtitle = document.getElementById('site-subtitle');
+      siteSubtitle.textContent = config.site_subtitle || defaultConfig.site_subtitle;
+      siteSubtitle.style.fontFamily = `${customFont}, sans-serif`;
+      siteSubtitle.style.fontSize = `${baseSize * 1.75}px`;
+      
+      const heroTitle = document.getElementById('hero-title');
+      heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      heroTitle.style.fontFamily = `${customFont}, sans-serif`;
+      heroTitle.style.fontSize = `${baseSize * 3.5}px`;
+      
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      heroSubtitle.style.fontFamily = `${customFont}, sans-serif`;
+      heroSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      
+      const footerText = document.getElementById('footer-text');
+      footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      footerText.style.fontFamily = `${customFont}, sans-serif`;
+      footerText.style.fontSize = `${baseSize}px`;
+      
+      const allHeadings = document.querySelectorAll('h2, h3, h4');
+      allHeadings.forEach(heading => {
+        heading.style.fontFamily = `${customFont}, sans-serif`;
+        if (heading.tagName === 'H2') heading.style.fontSize = `${baseSize * 2.625}px`;
+        if (heading.tagName === 'H3') heading.style.fontSize = `${baseSize * 1.5}px`;
+        if (heading.tagName === 'H4') heading.style.fontSize = `${baseSize * 1.125}px`;
+      });
+      
+      const allText = document.querySelectorAll('p, span, a, button, li');
+      allText.forEach(el => {
+        el.style.fontFamily = `${customFont}, sans-serif`;
+        if (el.tagName === 'P') el.style.fontSize = `${baseSize}px`;
+        if (el.tagName === 'SPAN') el.style.fontSize = `${baseSize * 0.875}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+              set: (value) => {
+                config.secondary_text_color = value;
+                window.elementSdk.setConfig({ secondary_text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["site_subtitle", config.site_subtitle || defaultConfig.site_subtitle],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8e16a3915cb5a5',t:'MTc3MDI0OTIxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
